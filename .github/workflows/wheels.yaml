@@ -246,7 +246,7 @@ jobs:
         if: runner.os == 'macOS'
         env:
           LIBYAML_REPO: https://github.com/yaml/libyaml
-          LIBYAML_REF: "0.2.5"
+          LIBYAML_REF: "0.2.6"
         run: |
           brew install automake coreutils m4 libtool
           bash packaging/build/libyaml.sh
@@ -255,7 +255,7 @@ jobs:
         if: runner.os == 'Linux'
         env:
           LIBYAML_REPO: https://github.com/yaml/libyaml
-          LIBYAML_REF: "0.2.5"
+          LIBYAML_REF: "0.2.6"
           DOCKER_IMAGE: ${{ matrix.manylinux_image || matrix.musllinux_image }}
         run: |
           docker run --rm -v "$(pwd):/io" -e LIBYAML_REF -e LIBYAML_REPO -w /io \
@@ -265,7 +265,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          git clone --depth 1 --branch 0.2.5 https://github.com/yaml/libyaml libyaml
+          git clone --depth 1 --branch 0.2.6 https://github.com/yaml/libyaml libyaml
           cmake -S libyaml -B libyaml/build -G "${{ matrix.cmake_generator }}" \
             -A ${{ matrix.cmake_arch }} -DYAML_STATIC_LIB_NAME=yaml \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5
